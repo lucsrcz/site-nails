@@ -8,11 +8,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "btn-liquid-pink text-white font-semibold",
+          "expo-glass-effect expo-glass-pink expo-glass-interactive text-white font-semibold",
         outline:
-          "btn-liquid-glass border-[#efb810]/70 text-[#1c1417]",
+          "expo-glass-effect expo-glass-regular expo-glass-interactive border-[#efb810]/70 text-[#1c1417]",
         subtle:
-          "btn-liquid-glass text-[#1c1417] hover:text-[#fc6998]",
+          "expo-glass-effect expo-glass-clear expo-glass-interactive text-[#1c1417] hover:text-[#ce7385]",
         ghost: "text-[#1c1417] hover:bg-[#fff4f7] hover:text-[#fc6998]",
       },
       size: {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { GlassView } from "@/components/ui/expo-glass-effect";
 import {
   Sparkles,
   Award,
@@ -9,7 +10,6 @@ import {
   Calendar,
   Instagram,
   Phone,
-  ArrowRight,
   ShieldCheck,
   X,
   ChevronDown,
@@ -183,34 +183,40 @@ export default function WebsiteSections() {
           {GEL_SERVICES.map((srv) => {
             const isOpen = openServiceIds.includes(srv.id);
             return (
-              <button
+              <GlassView
+                as="button"
                 key={srv.id}
                 type="button"
+                glassEffectStyle="regular"
                 onClick={() => navigateToServiceCard(srv.id)}
-                className={`btn-liquid-glass min-h-[32px] shrink-0 cursor-pointer rounded-full px-2 py-1 text-center whitespace-nowrap sm:min-h-[40px] sm:px-4 sm:py-1.5 ${
+                className={`flex min-h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full px-2 py-1 text-center whitespace-nowrap sm:min-h-[40px] sm:px-4 sm:py-1.5 ${
                   isOpen
                     ? "!border-[#fc6998]/60 !bg-[#fff0f5]/85 text-[#fc6998]"
                     : "text-ink"
                 }`}
               >
                 {srv.name}
-              </button>
+              </GlassView>
             );
           })}
-          <button
+          <GlassView
+            as="button"
             type="button"
+            glassEffectStyle="regular"
             onClick={navigateToCourses}
-            className="btn-liquid-glass min-h-[32px] shrink-0 cursor-pointer rounded-full px-2 py-1 text-center whitespace-nowrap text-ink sm:min-h-[40px] sm:px-4 sm:py-1.5"
+            className="flex min-h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full px-2 py-1 text-center whitespace-nowrap text-ink sm:min-h-[40px] sm:px-4 sm:py-1.5"
           >
             Cursos
-          </button>
-          <button
+          </GlassView>
+          <GlassView
+            as="button"
             type="button"
+            glassEffectStyle="regular"
             onClick={navigateToConsultoria}
-            className="btn-liquid-glass min-h-[32px] shrink-0 cursor-pointer rounded-full px-2 py-1 text-center whitespace-nowrap text-ink sm:min-h-[40px] sm:px-4 sm:py-1.5"
+            className="flex min-h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full px-2 py-1 text-center whitespace-nowrap text-ink sm:min-h-[40px] sm:px-4 sm:py-1.5"
           >
             Consultoria
-          </button>
+          </GlassView>
         </div>
 
         <div
@@ -224,8 +230,8 @@ export default function WebsiteSections() {
               <article
                 id={`card-${srv.id}`}
                 key={srv.id}
-                className={`border-pink-gold flex flex-col justify-between overflow-hidden rounded-2xl bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
-                  isOpen ? "ring-2 ring-[#fc6998]/30 shadow-md" : ""
+                className={`card-glass-border flex flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
+                  isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
                 }`}
               >
                 <div>
@@ -235,7 +241,7 @@ export default function WebsiteSections() {
                     aria-expanded={isOpen}
                     className="group w-full cursor-pointer text-left focus:outline-none"
                   >
-                    <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#efb810]/30 bg-[#fff5f8]">
+                    <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#ce7385]/20 bg-[#fff5f8]">
                       <img
                         src={`${BASE_PATH}${srv.image}`}
                         alt={srv.imageAlt}
@@ -279,12 +285,12 @@ export default function WebsiteSections() {
                   </button>
 
                   {isOpen && (
-                    <div className="mt-3 space-y-2.5 border-t border-[#fc6998]/15 pt-3">
-                      <ul className="space-y-2">
+                    <div className="mt-4 space-y-3 border-t border-[#ce7385]/15 pt-4">
+                      <ul className="space-y-2.5">
                         {srv.items.map((item) => (
                           <li
                             key={item.name}
-                            className="flex items-start justify-between gap-3 rounded-xl bg-[#fff7fa] px-3 py-2"
+                            className="flex items-start justify-between gap-3 rounded-[22px] bg-[#fff7fa] px-4 py-3"
                           >
                             <div className="min-w-0">
                               <p className="text-sm font-semibold text-ink">
@@ -303,17 +309,18 @@ export default function WebsiteSections() {
                         ))}
                       </ul>
 
-                      <a
+                      <GlassView
+                        as="a"
+                        variant="pink"
                         href={buildWhatsAppUrl(
                           `Oi, Nayara! Gostaria de agendar um serviço de ${srv.name}.`
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-liquid-pink mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white"
+                        className="mt-4 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-white"
                       >
                         Agendar {srv.name}
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
+                      </GlassView>
                     </div>
                   )}
                 </div>
@@ -355,8 +362,8 @@ export default function WebsiteSections() {
               return (
                 <article
                   key={course.id}
-                  className={`border-pink-gold flex flex-col justify-between overflow-hidden rounded-2xl bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
-                    isOpen ? "ring-2 ring-[#fc6998]/30 shadow-md" : ""
+                  className={`card-glass-border flex flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
+                    isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
                   }`}
                 >
                   <div>
@@ -367,7 +374,7 @@ export default function WebsiteSections() {
                       className="group w-full cursor-pointer text-left focus:outline-none"
                     >
                       {course.image && (
-                        <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#efb810]/30 bg-[#fff5f8]">
+                        <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#ce7385]/20 bg-[#fff5f8]">
                           <img
                             src={course.image}
                             alt={course.name}
@@ -416,16 +423,16 @@ export default function WebsiteSections() {
                     </button>
 
                     {isOpen && (
-                      <div className="mt-3 space-y-3 border-t border-[#fc6998]/15 pt-3">
-                        <p className="rounded-xl bg-[#fef9e7] px-3 py-2 text-xs font-medium text-[#8c6306]">
+                      <div className="mt-4 space-y-3.5 border-t border-[#ce7385]/15 pt-4">
+                        <p className="rounded-[22px] bg-[#fef9e7] px-4 py-3 text-xs font-medium text-[#8c6306]">
                           {course.paymentNote}
                         </p>
 
-                        <ul className="space-y-2">
+                        <ul className="space-y-2.5">
                           {course.schedule.map((point) => (
                             <li
                               key={point}
-                              className="flex items-start gap-2 rounded-xl bg-[#fff7fa] px-3 py-2 text-xs text-ink sm:text-sm"
+                              className="flex items-start gap-2 rounded-[22px] bg-[#fff7fa] px-4 py-3 text-xs text-ink sm:text-sm"
                             >
                               <Check
                                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#fc6998]"
@@ -447,17 +454,18 @@ export default function WebsiteSections() {
                           ))}
                         </div>
 
-                        <a
+                        <GlassView
+                          as="a"
+                          variant="pink"
                           href={buildWhatsAppUrl(
                             `Oi, Nayara! Gostaria de garantir minha vaga no curso: ${course.name}.`
                           )}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn-liquid-pink mt-2 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white"
+                          className="mt-4 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold text-white"
                         >
                           Garantir minha vaga
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
+                        </GlassView>
                       </div>
                     )}
                   </div>
@@ -483,7 +491,7 @@ export default function WebsiteSections() {
         </div>
 
         {submitted ? (
-          <div className="border-pink-gold mt-8 rounded-2xl p-6 text-center">
+          <div className="card-glass-border mt-8 rounded-[38px] p-4 text-center sm:p-5">
             <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#fc6998] text-white">
               <Check className="h-5 w-5" aria-hidden="true" />
             </div>
@@ -512,7 +520,7 @@ export default function WebsiteSections() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="border-pink-gold mt-8 space-y-5 rounded-2xl p-6 shadow-xs sm:p-8"
+            className="card-glass-border mt-8 space-y-5 rounded-[38px] p-4 sm:p-6"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -529,7 +537,7 @@ export default function WebsiteSections() {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Ex: Juliana Mendes"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
+                  className="w-full rounded-[22px] border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
                 />
               </div>
 
@@ -547,7 +555,7 @@ export default function WebsiteSections() {
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="(11) 99999-9999"
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
+                  className="w-full rounded-[22px] border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
                 />
               </div>
             </div>
@@ -564,7 +572,7 @@ export default function WebsiteSections() {
                   id="site-topic"
                   value={selectedTopic}
                   onChange={(e) => setSelectedTopic(e.target.value)}
-                  className="w-full rounded-xl border border-black/15 bg-white py-3 pr-9 pl-4 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
+                  className="w-full rounded-[22px] border border-black/15 bg-white py-3 pr-9 pl-4 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
                 >
                   <optgroup label="Unhas em Gel">
                     {GEL_SERVICES.map((s) => (
@@ -600,7 +608,7 @@ export default function WebsiteSections() {
                   type="date"
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
+                  className="w-full rounded-[22px] border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
                 />
               </div>
             </div>
@@ -621,19 +629,19 @@ export default function WebsiteSections() {
         <div className="mx-auto flex max-w-5xl flex-row items-start justify-between gap-4 px-5 md:items-center">
           <div>
             <div className="inline-flex flex-col items-center">
-              <p className="font-script px-2 py-0.5 text-2xl leading-[1.25] font-normal text-[#c86382] sm:text-3xl">
+              <p className="font-script px-2 py-0.5 text-2xl leading-[1.25] font-normal text-[#ce7385] sm:text-3xl">
                 Nayara Oliveira
               </p>
               <span className="-mt-0.5 flex w-full items-center gap-2 px-1">
                 <span
-                  className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#c86382]"
+                  className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
                   aria-hidden="true"
                 />
-                <span className="font-serif text-[8px] font-medium tracking-[0.38em] text-[#c86382] uppercase sm:text-[9px] sm:tracking-[0.42em]">
+                <span className="font-serif text-[8px] font-medium tracking-[0.38em] text-[#ce7385] uppercase sm:text-[9px] sm:tracking-[0.42em]">
                   ESTÚDIO
                 </span>
                 <span
-                  className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#c86382]"
+                  className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
                   aria-hidden="true"
                 />
               </span>
@@ -714,16 +722,18 @@ export default function WebsiteSections() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="border-pink-gold relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+            className="card-glass-border relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[38px] p-5 shadow-2xl sm:p-6"
           >
-            <button
+            <GlassView
+              as="button"
               type="button"
+              glassEffectStyle="regular"
               onClick={() => setActivePolicyId(null)}
               aria-label="Fechar política"
-              className="border-pink-gold absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition hover:scale-105"
+              className="absolute top-4 right-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink"
             >
               <X className="h-4 w-4" />
-            </button>
+            </GlassView>
 
             <div className="flex flex-wrap gap-2 pr-12">
               {POLICY_SECTIONS.map((sec) => {

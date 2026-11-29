@@ -1,4 +1,4 @@
 module.exports = {
   root: "out",
-  open: true,
+  open: "index.html",
 };

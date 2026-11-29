@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, Menu, X, MapPin } from "lucide-react";
+import { GlassView } from "@/components/ui/expo-glass-effect";
 
 function InstagramBrandIcon({ className = "h-5 w-5" }: { className?: string }) {
   const rawId = useId();
@@ -205,7 +206,9 @@ export default function MetroHero({
   className,
   style,
 }: MetroHeroProps) {
-  const [isMobileViewport, setIsMobileViewport] = useState(false);
+  // null = not measured yet. First paint is driven purely by CSS breakpoints (md:),
+  // so the mobile layout never flashes the desktop version before hydration.
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean | null>(null);
   const [mobileHeroHeight, setMobileHeroHeight] = useState<number | null>(null);
   const lastMobileWidthRef = useRef<number>(0);
 
@@ -243,6 +246,16 @@ export default function MetroHero({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoModalOpen, setLogoModalOpen] = useState(false);
 
+  // Always start/refresh at the top of the Hero section unless a specific section hash is targeted
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (!window.location.hash || window.location.hash === "#inicio") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    }
+  }, []);
+
   useEffect(() => {
     if (!logoModalOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -278,7 +291,17 @@ export default function MetroHero({
     const stage = stageRef.current;
     const canvas = canvasRef.current;
     if (!wrapper || !stage) return;
+    // Wait for the real viewport measurement: avoids loading desktop frames on phones
+    if (isMobileViewport === null) return;
     if (isMobileViewport) {
+      // Clear any inline styles left by the desktop animation loop (e.g. after a resize)
+      chapterRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.opacity = "";
+        el.style.transform = "";
+        el.style.filter = "";
+        el.style.pointerEvents = "";
+      });
       setReady(true);
       return;
     }
@@ -504,20 +527,20 @@ export default function MetroHero({
             aria-label="Ampliar logo Nayara Oliveira Estúdio"
             className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center leading-none transition hover:opacity-85"
           >
-            <span className="font-script flex items-baseline gap-1.5 px-2 pt-1 pb-0.5 leading-[1.25] font-normal tracking-normal text-[#c86382]">
+            <span className="font-script flex items-baseline gap-1.5 px-2 pt-1 pb-0.5 leading-[1.25] font-normal tracking-normal text-[#ce7385]">
               <span className="text-[24px] sm:text-[30px]">Nayara</span>
               <span className="text-[30px] sm:text-[37px]">Oliveira</span>
             </span>
             <span className="-mt-1 flex w-full items-center gap-2 px-1">
               <span
-                className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#c86382]"
+                className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
                 aria-hidden="true"
               />
-              <span className="font-serif text-[9px] font-medium tracking-[0.42em] text-[#c86382] uppercase sm:text-[10px]">
+              <span className="font-serif text-[9px] font-medium tracking-[0.42em] text-[#ce7385] uppercase sm:text-[10px]">
                 ESTÚDIO
               </span>
               <span
-                className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#c86382]"
+                className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
                 aria-hidden="true"
               />
             </span>
@@ -544,66 +567,78 @@ export default function MetroHero({
             </button>
 
             <div className="flex items-center gap-2 border-l border-black/10 pl-4">
-              <a
+              <GlassView
+                as="a"
+                glassEffectStyle="clear"
                 href="https://www.instagram.com/nayara_designernail"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram @nayara_designernail"
                 title="@nayara_designernail"
-                className="btn-liquid-glass flex h-10 w-10 items-center justify-center rounded-full"
+                className="flex h-10 w-10 items-center justify-center rounded-full"
               >
                 <InstagramBrandIcon className="h-5 w-5" />
-              </a>
-              <a
+              </GlassView>
+              <GlassView
+                as="a"
+                glassEffectStyle="clear"
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Falar no WhatsApp"
                 title="Falar no WhatsApp"
-                className="btn-liquid-glass flex h-10 w-10 items-center justify-center rounded-full"
+                className="flex h-10 w-10 items-center justify-center rounded-full"
               >
                 <WhatsAppBrandIcon className="h-5 w-5" />
-              </a>
+              </GlassView>
             </div>
 
-            <button
+            <GlassView
+              as="button"
               type="button"
+              variant="pink"
               onClick={() => scrollToSection("agendar")}
-              className="btn-liquid-pink min-h-[40px] cursor-pointer rounded-full px-5 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase"
+              className="flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-5 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase"
             >
               AGENDAR
-            </button>
+            </GlassView>
           </nav>
 
           {/* Mobile Original Social Icons + Menu Button */}
           <div className="flex shrink-0 items-center gap-1.5 md:hidden">
-            <a
+            <GlassView
+              as="a"
+              glassEffectStyle="clear"
               href="https://www.instagram.com/nayara_designernail"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram @nayara_designernail"
-              className="btn-liquid-glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
             >
               <InstagramBrandIcon className="h-5 w-5" />
-            </a>
-            <a
+            </GlassView>
+            <GlassView
+              as="a"
+              glassEffectStyle="clear"
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Falar no WhatsApp"
-              className="btn-liquid-glass flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
             >
               <WhatsAppBrandIcon className="h-5 w-5" />
-            </a>
-            <button
+            </GlassView>
+            <GlassView
+              as="button"
               type="button"
+              glassEffectStyle="regular"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
               aria-expanded={mobileMenuOpen}
-              className="btn-liquid-glass flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417]"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417]"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+            </GlassView>
           </div>
         </div>
 
@@ -620,29 +655,35 @@ export default function MetroHero({
               Especialista em fibra de vidro, método molde F1 e banho em gel.
             </p>
             <div className="flex flex-col gap-2 uppercase">
-              <button
+              <GlassView
+                as="button"
                 type="button"
+                glassEffectStyle="regular"
                 onClick={() => scrollToSection("unhas-em-gel")}
-                className="btn-liquid-glass flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
+                className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
               >
                 <span>SERVIÇOS — UNHAS EM GEL</span>
                 <span className="text-[11px] font-semibold text-[#fc6998]">FIBRA &amp; GEL</span>
-              </button>
-              <button
+              </GlassView>
+              <GlassView
+                as="button"
                 type="button"
+                glassEffectStyle="regular"
                 onClick={() => scrollToSection("cursos")}
-                className="btn-liquid-glass flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
+                className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
               >
                 <span>CURSOS PROFISSIONAIS</span>
                 <span className="text-[11px] font-semibold text-[#b67d03]">CERTIFICADO</span>
-              </button>
-              <button
+              </GlassView>
+              <GlassView
+                as="button"
                 type="button"
+                variant="pink"
                 onClick={() => scrollToSection("agendar")}
-                className="btn-liquid-pink mt-1 min-h-[44px] cursor-pointer rounded-full px-4 py-2.5 text-center text-xs font-semibold tracking-wider text-white uppercase"
+                className="mt-1 flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-4 py-2.5 text-center text-xs font-semibold tracking-wider text-white uppercase"
               >
                 AGENDAR HORÁRIO
-              </button>
+              </GlassView>
             </div>
           </nav>
         )}
@@ -705,20 +746,11 @@ export default function MetroHero({
                   chapterRefs.current[idx] = el;
                 }}
                 className={`absolute inset-0 ${
-                  isMobileViewport && !ch.isFinal ? "hidden" : "flex"
+                  ch.isFinal
+                    ? "flex opacity-100 md:opacity-0"
+                    : `hidden md:flex ${idx === 0 ? "md:opacity-100" : "md:opacity-0"}`
                 } ${ch.positionClass}`}
-                style={{
-                  opacity: isMobileViewport
-                    ? ch.isFinal
-                      ? 1
-                      : 0
-                    : idx === 0
-                      ? 1
-                      : 0,
-                  pointerEvents:
-                    isMobileViewport && ch.isFinal ? "auto" : undefined,
-                  willChange: "transform, opacity, filter",
-                }}
+                style={{ willChange: "transform, opacity, filter" }}
               >
                 <div
                   className={
@@ -747,7 +779,7 @@ export default function MetroHero({
                   {ch.isFinal ? (
                     <div className="my-auto flex flex-col items-center md:my-0">
                       <h1
-                        className="font-script flex flex-wrap items-baseline justify-center gap-x-3 px-4 py-2 leading-[1.28] font-normal tracking-normal text-[#fc6998] sm:gap-x-4"
+                        className="font-script flex flex-wrap items-baseline justify-center gap-x-3 px-4 py-2 leading-[1.28] font-normal tracking-normal text-[#ce7385] sm:gap-x-4"
                         style={{
                           filter:
                             "drop-shadow(0 2px 16px rgba(255,255,255,0.95)) drop-shadow(0 1px 2px rgba(28,20,23,0.18))",
@@ -762,33 +794,37 @@ export default function MetroHero({
                       </h1>
                       <div className="-mt-3 flex w-64 items-center gap-3 sm:w-80 md:w-[26rem]">
                         <span
-                          className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#fc6998]"
+                          className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
                           aria-hidden="true"
                         />
-                        <span className="font-serif text-xs font-semibold tracking-[0.46em] text-[#fc6998] uppercase sm:text-sm md:text-base">
+                        <span className="font-serif text-xs font-semibold tracking-[0.46em] text-[#ce7385] uppercase sm:text-sm md:text-base">
                           ESTÚDIO
                         </span>
                         <span
-                          className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#fc6998]"
+                          className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
                           aria-hidden="true"
                         />
                       </div>
 
                       <div className="mt-6 flex flex-wrap justify-center gap-3.5 md:mt-7">
-                        <button
+                        <GlassView
+                          as="button"
                           type="button"
+                          variant="pink"
                           onClick={() => scrollToSection("unhas-em-gel")}
-                          className="btn-liquid-pink min-h-[44px] cursor-pointer rounded-full px-7 py-3 text-sm font-semibold tracking-wide text-white md:text-base"
+                          className="flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-7 py-3 text-sm font-semibold tracking-wide text-white md:text-base"
                         >
                           Ver Unhas em Gel
-                        </button>
-                        <button
+                        </GlassView>
+                        <GlassView
+                          as="button"
                           type="button"
+                          glassEffectStyle="regular"
                           onClick={() => scrollToSection("cursos")}
-                          className="btn-liquid-glass min-h-[44px] cursor-pointer rounded-full px-7 py-3 text-sm font-semibold tracking-wide text-ink md:text-base"
+                          className="flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-7 py-3 text-sm font-semibold tracking-wide text-ink md:text-base"
                         >
                           Conhecer Cursos
-                        </button>
+                        </GlassView>
                       </div>
                     </div>
                   ) : (
@@ -860,19 +896,21 @@ export default function MetroHero({
       </section>
 
       {/* Small Floating Location Icon Button — always visible on mobile, slides in on desktop */}
-      <a
+      <GlassView
+        as="a"
+        glassEffectStyle="clear"
         href={LOCATION_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Ver localização do Estúdio Nayara Oliveira no Google Maps"
         title="Como chegar — Ver no Mapa"
-        className={`btn-liquid-glass fixed right-4 bottom-5 z-50 flex h-11 w-11 items-center justify-center rounded-full sm:right-6 sm:bottom-6 ${showHeader
+        className={`fixed right-4 bottom-5 z-50 flex h-11 w-11 items-center justify-center rounded-full sm:right-6 sm:bottom-6 ${showHeader
           ? "translate-x-0 opacity-100"
           : "translate-x-0 opacity-100 md:pointer-events-none md:translate-x-24 md:opacity-0"
           }`}
       >
         <MapPin className="h-5 w-5 text-[#fc6998]" aria-hidden="true" />
-      </a>
+      </GlassView>
 
       {/* Logo Lightbox Modal */}
       {logoModalOpen && (
