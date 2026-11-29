@@ -883,7 +883,7 @@ export default function MetroHero({
                   ) : (
                     <h2
                       className="font-serif text-[3.1rem] leading-[0.95] font-bold tracking-tight sm:text-6xl md:text-[5.5rem] lg:text-[7rem] xl:text-[8.25rem]"
-                      style={{ color: "#140d10" }}
+                      style={{ color: "#ce7385" }}
                     >
                       {ch.title}
                     </h2>
