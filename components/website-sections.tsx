@@ -171,10 +171,7 @@ export default function WebsiteSections() {
   };
 
   return (
-    <div className="bg-white text-ink">
-      {/* Pink-to-Gold Gradient Section Divider */}
-      <div className="line-pink-gold h-[2px] w-full" aria-hidden="true" />
-
+    <div className="bg-gradient-to-b from-white via-[#fff8fa]/45 to-white text-ink">
       {/* Seção 1: Serviços de Unhas em Gel */}
       <section id="unhas-em-gel" className="mx-auto max-w-5xl px-5 py-14 md:py-20">
         <div className="mb-8 flex flex-nowrap items-center justify-center gap-1 text-[9.5px] font-semibold tracking-tight text-ink-muted sm:gap-2.5 sm:text-xs sm:tracking-wide">
@@ -257,12 +254,14 @@ export default function WebsiteSections() {
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="font-serif text-2xl font-medium tracking-wide text-ink uppercase">
-                      {srv.name}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      {srv.description}
-                    </p>
+                    <div className="px-3">
+                      <h3 className="font-serif text-2xl font-medium tracking-wide text-ink uppercase">
+                        {srv.name}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                        {srv.description}
+                      </p>
+                    </div>
                   </button>
                 </div>
 
@@ -271,7 +270,7 @@ export default function WebsiteSections() {
                     type="button"
                     onClick={() => toggleService(srv.id)}
                     aria-expanded={isOpen}
-                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 text-sm font-semibold text-[#fc6998] transition hover:text-[#e34f7e]"
+                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3 text-sm font-semibold text-[#fc6998] transition hover:text-[#e34f7e]"
                   >
                     <span>{isOpen ? "Ocultar valores" : "Ver valores e especificações"}</span>
                     <ChevronDown
@@ -395,12 +394,14 @@ export default function WebsiteSections() {
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-2xl font-medium tracking-wide text-ink uppercase">
-                        {course.name}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                        {course.description}
-                      </p>
+                      <div className="px-3">
+                        <h3 className="font-serif text-2xl font-medium tracking-wide text-ink uppercase">
+                          {course.name}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                          {course.description}
+                        </p>
+                      </div>
                     </button>
                   </div>
 
@@ -409,7 +410,7 @@ export default function WebsiteSections() {
                       type="button"
                       onClick={() => toggleCourse(course.id)}
                       aria-expanded={isOpen}
-                      className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 text-sm font-semibold text-[#fc6998] transition hover:text-[#e34f7e]"
+                      className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3 text-sm font-semibold text-[#fc6998] transition hover:text-[#e34f7e]"
                     >
                       <span>{isOpen ? "Ocultar detalhes" : "Ver detalhes e valores"}</span>
                       <ChevronDown
@@ -623,7 +624,7 @@ export default function WebsiteSections() {
 
       {/* Rodapé tradicional do site */}
       <div className="line-pink-gold h-[2px] w-full" aria-hidden="true" />
-      <footer className="bg-white py-6">
+      <footer className="bg-white pt-6 pb-14 md:pb-10">
         <div className="mx-auto flex max-w-5xl flex-row items-start justify-between gap-4 px-5 md:items-center">
           <div>
             <div className="inline-flex flex-col items-center">
@@ -678,11 +679,11 @@ export default function WebsiteSections() {
             </div>
 
             {/* Desktop: discreet Privacy Policy link directly below contacts */}
-            <div className="hidden flex-wrap justify-end gap-x-3 gap-y-1 text-[11px] text-ink-muted/85 md:flex">
+            <div className="hidden justify-end pt-1 text-xs text-ink-muted/85 md:flex">
               <button
                 type="button"
                 onClick={() => setActivePolicyId(POLICY_SECTIONS[0]?.id ?? null)}
-                className="cursor-pointer underline-offset-4 transition hover:text-[#fc6998] hover:underline"
+                className="inline-flex min-h-[36px] shrink-0 cursor-pointer items-center whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
               >
                 Política de Privacidade
               </button>
@@ -691,12 +692,12 @@ export default function WebsiteSections() {
         </div>
 
         {/* Mobile: single Privacy Policy link below */}
-        <div className="mx-auto mt-5 max-w-5xl border-t border-black/5 px-5 pt-4 md:hidden">
-          <div className="flex items-center justify-center text-[11px] text-ink-muted/85">
+        <div className="mx-auto mt-5 max-w-5xl border-t border-black/5 px-5 pt-4 pb-2 md:hidden">
+          <div className="flex items-center justify-center text-xs text-ink-muted/85">
             <button
               type="button"
               onClick={() => setActivePolicyId(POLICY_SECTIONS[0]?.id ?? null)}
-              className="cursor-pointer whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
+              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center px-4 whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
             >
               Política de Privacidade
             </button>

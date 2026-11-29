@@ -243,6 +243,7 @@ export default function MetroHero({
 
   const [ready, setReady] = useState(false);
   const [showHeader, setShowHeader] = useState(false);
+  const [hideHeader, setHideHeader] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoModalOpen, setLogoModalOpen] = useState(false);
 
@@ -254,6 +255,24 @@ export default function MetroHero({
     if (!window.location.hash || window.location.hash === "#inicio") {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
     }
+  }, []);
+
+  // Show side scrollbar only while scrolling, hiding it after scrolling stops
+  useEffect(() => {
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    const onScrollActivity = () => {
+      document.documentElement.setAttribute("data-scrolling", "1");
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        document.documentElement.removeAttribute("data-scrolling");
+      }, 800);
+    };
+    window.addEventListener("scroll", onScrollActivity, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScrollActivity);
+      if (hideTimer) clearTimeout(hideTimer);
+      document.documentElement.removeAttribute("data-scrolling");
+    };
   }, []);
 
   useEffect(() => {
@@ -308,7 +327,14 @@ export default function MetroHero({
         el.style.pointerEvents = "";
       });
       setReady(true);
-      return;
+      const onMobileScroll = () => {
+        const rect = wrapper.getBoundingClientRect();
+        const shouldHide = -rect.top >= Math.max(1, rect.height) * 0.5;
+        setHideHeader((prev) => (prev === shouldHide ? prev : shouldHide));
+      };
+      onMobileScroll();
+      window.addEventListener("scroll", onMobileScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onMobileScroll);
     }
     if (!canvas) return;
 
@@ -431,6 +457,8 @@ export default function MetroHero({
       if (next > 0.004) hasStartedScrolling = true;
       const shouldShow = next >= 0.01;
       setShowHeader((prev) => (prev === shouldShow ? prev : shouldShow));
+      const shouldHide = next >= 0.5;
+      setHideHeader((prev) => (prev === shouldHide ? prev : shouldHide));
     };
 
     const onResize = () => {
@@ -517,13 +545,17 @@ export default function MetroHero({
 
   return (
     <>
-      {/* Fixed Header: white top bar + transparent liquid-glass rounded dropdown */}
+      {/* Floating Liquid-Glass Header — slides out to the right past 50% of the hero */}
       <header
         ref={headerRef}
-        className="fixed top-0 right-0 left-0 z-50 transition-all duration-300"
+        className={`expo-glass-effect expo-glass-regular !fixed top-3 right-3 left-3 z-50 mx-auto max-w-5xl rounded-[38px] transition-all duration-500 ease-in-out md:top-4 md:right-5 md:left-5 ${
+          hideHeader
+            ? "pointer-events-none translate-x-[120%] opacity-0"
+            : "translate-x-0 opacity-100"
+        }`}
       >
-        <div className="bg-white">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+        <span className="expo-glass-specular" aria-hidden="true" />
+        <div className="relative z-10 flex items-center justify-between px-4 py-2.5 sm:px-6 sm:py-3">
             <button
               type="button"
               onClick={() => {
@@ -597,6 +629,18 @@ export default function MetroHero({
                 >
                   <WhatsAppBrandIcon className="h-5 w-5" />
                 </GlassView>
+                <GlassView
+                  as="a"
+                  glassEffectStyle="clear"
+                  href={LOCATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ver localização do Estúdio Nayara Oliveira no Google Maps"
+                  title="Como chegar — Ver no Mapa"
+                  className="flex h-10 w-10 items-center justify-center rounded-full"
+                >
+                  <MapPin className="h-5 w-5 text-[#ce7385]" aria-hidden="true" />
+                </GlassView>
               </div>
 
               <GlassView
@@ -610,7 +654,7 @@ export default function MetroHero({
               </GlassView>
             </nav>
 
-            {/* Mobile Original Social Icons + Menu Button */}
+            {/* Mobile Original Social Icons + Location + Menu Button */}
             <div className="flex shrink-0 items-center gap-1.5 md:hidden">
               <GlassView
                 as="a"
@@ -619,9 +663,9 @@ export default function MetroHero({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram @nayara_designernail"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
               >
-                <InstagramBrandIcon className="h-5 w-5" />
+                <InstagramBrandIcon className="h-4 w-4 sm:h-5 sm:w-5" />
               </GlassView>
               <GlassView
                 as="a"
@@ -630,9 +674,20 @@ export default function MetroHero({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Falar no WhatsApp"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
               >
-                <WhatsAppBrandIcon className="h-5 w-5" />
+                <WhatsAppBrandIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+              </GlassView>
+              <GlassView
+                as="a"
+                glassEffectStyle="clear"
+                href={LOCATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ver localização do Estúdio Nayara Oliveira no Google Maps"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
+              >
+                <MapPin className="h-4 w-4 text-[#ce7385] sm:h-5 sm:w-5" aria-hidden="true" />
               </GlassView>
               <GlassView
                 as="button"
@@ -641,22 +696,18 @@ export default function MetroHero({
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
                 aria-expanded={mobileMenuOpen}
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417]"
+                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417] sm:h-10 sm:w-10"
               >
                 {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </GlassView>
             </div>
-          </div>
-
-          {/* Pink-to-Gold Gradient Line on Header Bottom */}
-          <div className="line-pink-gold h-[2px] w-full" aria-hidden="true" />
         </div>
 
-        {/* Mobile Dropdown Menu — solid white background with rounded bottom */}
+        {/* Mobile Dropdown Menu — seamless inside floating glass header */}
         {mobileMenuOpen && (
           <nav
             aria-label="Menu mobile"
-            className="relative z-10 rounded-b-[38px] border-b border-[#ce7385]/18 bg-white px-4 pt-4 pb-5 shadow-[0_14px_34px_rgba(28,20,23,0.12)] md:hidden"
+            className="relative z-10 px-4 pt-2 pb-5 md:hidden"
           >
             <div className="flex flex-col gap-2.5 uppercase">
               <GlassView
@@ -736,7 +787,7 @@ export default function MetroHero({
             }}
           />
           <div
-            className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-16 bg-gradient-to-t from-white/90 via-white/35 to-transparent"
+            className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-28 bg-gradient-to-t from-white via-white/75 to-transparent md:h-36"
             aria-hidden="true"
           />
 
@@ -876,42 +927,8 @@ export default function MetroHero({
               />
             ))}
           </div>
-
-          {/* Progress Line */}
-          <div
-            className="absolute right-0 bottom-0 left-0 z-20 h-[3px]"
-            style={{ backgroundColor: "rgba(28, 20, 23, 0.08)" }}
-          >
-            <div
-              ref={progressBarRef}
-              style={{
-                height: "100%",
-                width: "100%",
-                background: `linear-gradient(90deg, ${COL_PINK}, ${COL_GOLD})`,
-                transform: "scaleX(0)",
-                transformOrigin: "left center",
-              }}
-            />
-          </div>
         </div>
       </section>
-
-      {/* Small Floating Location Icon Button — always visible on mobile, slides in on desktop */}
-      <GlassView
-        as="a"
-        glassEffectStyle="clear"
-        href={LOCATION_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Ver localização do Estúdio Nayara Oliveira no Google Maps"
-        title="Como chegar — Ver no Mapa"
-        className={`fixed right-4 bottom-5 z-50 flex h-11 w-11 items-center justify-center rounded-full sm:right-6 sm:bottom-6 ${showHeader
-          ? "translate-x-0 opacity-100"
-          : "translate-x-0 opacity-100 md:pointer-events-none md:translate-x-24 md:opacity-0"
-          }`}
-      >
-        <MapPin className="h-5 w-5 text-[#fc6998]" aria-hidden="true" />
-      </GlassView>
 
       {/* Logo Lightbox Modal */}
       {logoModalOpen && (
