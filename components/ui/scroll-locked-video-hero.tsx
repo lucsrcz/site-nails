@@ -747,7 +747,7 @@ export default function MetroHero({
                 }}
                 className={`absolute inset-0 ${
                   ch.isFinal
-                    ? "flex opacity-100 md:opacity-0"
+                    ? "pointer-events-auto flex opacity-100 md:pointer-events-none md:opacity-0"
                     : `hidden md:flex ${idx === 0 ? "md:opacity-100" : "md:opacity-0"}`
                 } ${ch.positionClass}`}
                 style={{ willChange: "transform, opacity, filter" }}
