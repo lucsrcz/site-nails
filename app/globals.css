@@ -21,6 +21,27 @@
     background-color: #ffffff;
     color: #1c1417;
     scroll-behavior: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ce7385 transparent;
+  }
+
+  /* Ultra-thin brand scrollbar (rose -> pink -> gold) */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ce7385 0%, #fc6998 55%, #efb810 100%);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #b85b6e 0%, #e65283 55%, #d49604 100%);
   }
 
   body {

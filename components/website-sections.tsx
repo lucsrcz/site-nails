@@ -74,8 +74,6 @@ const GEL_SERVICES = [
 ];
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const LOCATION_URL =
-  "https://maps.google.com/maps?q=-16.172563552856445%2C-47.927513122558594&z=17&hl=pt-BR";
 
 const COURSES = [
   {
@@ -629,7 +627,7 @@ export default function WebsiteSections() {
         <div className="mx-auto flex max-w-5xl flex-row items-start justify-between gap-4 px-5 md:items-center">
           <div>
             <div className="inline-flex flex-col items-center">
-              <p className="font-script px-2 py-0.5 text-2xl leading-[1.25] font-normal text-[#ce7385] sm:text-3xl">
+              <p className="font-script px-3 py-0.5 text-2xl leading-[1.25] font-normal text-[#ce7385] sm:text-3xl">
                 Nayara Oliveira
               </p>
               <span className="-mt-0.5 flex w-full items-center gap-2 px-1">
@@ -646,14 +644,9 @@ export default function WebsiteSections() {
                 />
               </span>
             </div>
-            <a
-              href={LOCATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-1.5 block text-xs text-ink-muted underline-offset-4 transition hover:text-[#fc6998] hover:underline sm:text-sm"
-            >
-              Fibra de Vidro, Molde F1 &amp; Gel • Ver endereço no mapa
-            </a>
+            <p className="mt-1.5 text-xs text-ink-muted sm:text-sm">
+              Fibra de Vidro, Molde F1 &amp; Gel
+            </p>
           </div>
 
           <div className="flex shrink-0 flex-col items-center pr-2 text-center md:items-end md:pr-0 md:text-right">
@@ -699,11 +692,11 @@ export default function WebsiteSections() {
 
         {/* Mobile: single Privacy Policy link below */}
         <div className="mx-auto mt-5 max-w-5xl border-t border-black/5 px-5 pt-4 md:hidden">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] text-ink-muted/85">
+          <div className="flex items-center justify-center text-[11px] text-ink-muted/85">
             <button
               type="button"
               onClick={() => setActivePolicyId(POLICY_SECTIONS[0]?.id ?? null)}
-              className="cursor-pointer underline-offset-4 transition hover:text-[#fc6998] hover:underline"
+              className="cursor-pointer whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
             >
               Política de Privacidade
             </button>

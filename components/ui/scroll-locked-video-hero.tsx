@@ -265,23 +265,28 @@ export default function MetroHero({
     return () => window.removeEventListener("keydown", onKey);
   }, [logoModalOpen]);
 
-  // Close mobile header menu when clicking/tapping outside the header or pressing Escape
+  // Close mobile header menu when clicking/tapping outside the header, scrolling, or pressing Escape
   useEffect(() => {
     if (!mobileMenuOpen) return;
-    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+    const onPointerDown = (e: Event) => {
       if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setMobileMenuOpen(false);
       }
     };
+    const onScroll = () => setMobileMenuOpen(false);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileMenuOpen(false);
     };
+    document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("touchstart", onPointerDown, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
     return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("touchstart", onPointerDown);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("keydown", onKey);
     };
   }, [mobileMenuOpen]);
@@ -512,61 +517,101 @@ export default function MetroHero({
 
   return (
     <>
-      {/* Fixed Header always visible */}
+      {/* Fixed Header: white top bar + transparent liquid-glass rounded dropdown */}
       <header
         ref={headerRef}
-        className="fixed top-0 right-0 left-0 z-50 bg-white/95 backdrop-blur-md transition-all duration-300"
+        className="fixed top-0 right-0 left-0 z-50 transition-all duration-300"
       >
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              setLogoModalOpen(true);
-            }}
-            aria-label="Ampliar logo Nayara Oliveira Estúdio"
-            className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center leading-none transition hover:opacity-85"
-          >
-            <span className="font-script flex items-baseline gap-1.5 px-2 pt-1 pb-0.5 leading-[1.25] font-normal tracking-normal text-[#ce7385]">
-              <span className="text-[24px] sm:text-[30px]">Nayara</span>
-              <span className="text-[30px] sm:text-[37px]">Oliveira</span>
-            </span>
-            <span className="-mt-1 flex w-full items-center gap-2 px-1">
-              <span
-                className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
-                aria-hidden="true"
-              />
-              <span className="font-serif text-[9px] font-medium tracking-[0.42em] text-[#ce7385] uppercase sm:text-[10px]">
-                ESTÚDIO
+        <div className="bg-white">
+          <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setLogoModalOpen(true);
+              }}
+              aria-label="Ampliar logo Nayara Oliveira Estúdio"
+              className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center leading-none transition hover:opacity-85"
+            >
+              <span className="font-script flex items-baseline gap-1.5 px-2 pt-1 pb-0.5 leading-[1.25] font-normal tracking-normal text-[#ce7385]">
+                <span className="text-[24px] sm:text-[30px]">Nayara</span>
+                <span className="text-[30px] sm:text-[37px]">Oliveira</span>
               </span>
-              <span
-                className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
-                aria-hidden="true"
-              />
-            </span>
-          </button>
-
-          {/* Desktop links & original social icons */}
-          <nav
-            aria-label="Menu principal"
-            className="hidden items-center gap-6 text-xs font-semibold tracking-[0.14em] uppercase md:flex"
-          >
-            <button
-              type="button"
-              onClick={() => scrollToSection("unhas-em-gel")}
-              className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#fc6998]"
-            >
-              UNHAS EM GEL
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("cursos")}
-              className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#efb810]"
-            >
-              CURSOS
+              <span className="-mt-1 flex w-full items-center gap-2 px-1">
+                <span
+                  className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
+                  aria-hidden="true"
+                />
+                <span className="font-serif text-[9px] font-medium tracking-[0.42em] text-[#ce7385] uppercase sm:text-[10px]">
+                  ESTÚDIO
+                </span>
+                <span
+                  className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
+                  aria-hidden="true"
+                />
+              </span>
             </button>
 
-            <div className="flex items-center gap-2 border-l border-black/10 pl-4">
+            {/* Desktop links & original social icons */}
+            <nav
+              aria-label="Menu principal"
+              className="hidden items-center gap-6 text-xs font-semibold tracking-[0.14em] uppercase md:flex"
+            >
+              <button
+                type="button"
+                onClick={() => scrollToSection("unhas-em-gel")}
+                className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#fc6998]"
+              >
+                UNHAS EM GEL
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection("cursos")}
+                className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#efb810]"
+              >
+                CURSOS
+              </button>
+
+              <div className="flex items-center gap-2 border-l border-black/10 pl-4">
+                <GlassView
+                  as="a"
+                  glassEffectStyle="clear"
+                  href="https://www.instagram.com/nayara_designernail"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @nayara_designernail"
+                  title="@nayara_designernail"
+                  className="flex h-10 w-10 items-center justify-center rounded-full"
+                >
+                  <InstagramBrandIcon className="h-5 w-5" />
+                </GlassView>
+                <GlassView
+                  as="a"
+                  glassEffectStyle="clear"
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Falar no WhatsApp"
+                  title="Falar no WhatsApp"
+                  className="flex h-10 w-10 items-center justify-center rounded-full"
+                >
+                  <WhatsAppBrandIcon className="h-5 w-5" />
+                </GlassView>
+              </div>
+
+              <GlassView
+                as="button"
+                type="button"
+                variant="pink"
+                onClick={() => scrollToSection("agendar")}
+                className="flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-5 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase"
+              >
+                AGENDAR
+              </GlassView>
+            </nav>
+
+            {/* Mobile Original Social Icons + Menu Button */}
+            <div className="flex shrink-0 items-center gap-1.5 md:hidden">
               <GlassView
                 as="a"
                 glassEffectStyle="clear"
@@ -574,8 +619,7 @@ export default function MetroHero({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram @nayara_designernail"
-                title="@nayara_designernail"
-                className="flex h-10 w-10 items-center justify-center rounded-full"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
               >
                 <InstagramBrandIcon className="h-5 w-5" />
               </GlassView>
@@ -586,81 +630,41 @@ export default function MetroHero({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Falar no WhatsApp"
-                title="Falar no WhatsApp"
-                className="flex h-10 w-10 items-center justify-center rounded-full"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
               >
                 <WhatsAppBrandIcon className="h-5 w-5" />
               </GlassView>
+              <GlassView
+                as="button"
+                type="button"
+                glassEffectStyle="regular"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+                aria-expanded={mobileMenuOpen}
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417]"
+              >
+                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </GlassView>
             </div>
-
-            <GlassView
-              as="button"
-              type="button"
-              variant="pink"
-              onClick={() => scrollToSection("agendar")}
-              className="flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-5 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase"
-            >
-              AGENDAR
-            </GlassView>
-          </nav>
-
-          {/* Mobile Original Social Icons + Menu Button */}
-          <div className="flex shrink-0 items-center gap-1.5 md:hidden">
-            <GlassView
-              as="a"
-              glassEffectStyle="clear"
-              href="https://www.instagram.com/nayara_designernail"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram @nayara_designernail"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-            >
-              <InstagramBrandIcon className="h-5 w-5" />
-            </GlassView>
-            <GlassView
-              as="a"
-              glassEffectStyle="clear"
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Falar no WhatsApp"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-            >
-              <WhatsAppBrandIcon className="h-5 w-5" />
-            </GlassView>
-            <GlassView
-              as="button"
-              type="button"
-              glassEffectStyle="regular"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-              aria-expanded={mobileMenuOpen}
-              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417]"
-            >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </GlassView>
           </div>
+
+          {/* Pink-to-Gold Gradient Line on Header Bottom */}
+          <div className="line-pink-gold h-[2px] w-full" aria-hidden="true" />
         </div>
 
-        {/* Pink-to-Gold Gradient Line on Header Bottom */}
-        <div className="line-pink-gold h-[2px] w-full" aria-hidden="true" />
-
-        {/* Mobile Dropdown Menu (Informative & Accessible) */}
+        {/* Mobile Dropdown Menu — solid white background with rounded bottom */}
         {mobileMenuOpen && (
           <nav
             aria-label="Menu mobile"
-            className="bg-white/85 px-5 py-4 shadow-md backdrop-blur-lg md:hidden"
+            className="relative z-10 rounded-b-[38px] border-b border-[#ce7385]/18 bg-white px-4 pt-4 pb-5 shadow-[0_14px_34px_rgba(28,20,23,0.12)] md:hidden"
           >
-            <p className="mb-3 text-xs font-medium text-[#6e5c62]">
-              Especialista em fibra de vidro, método molde F1 e banho em gel.
-            </p>
-            <div className="flex flex-col gap-2 uppercase">
+            <div className="flex flex-col gap-2.5 uppercase">
               <GlassView
                 as="button"
                 type="button"
                 glassEffectStyle="regular"
                 onClick={() => scrollToSection("unhas-em-gel")}
-                className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
+                className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-full px-5 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
               >
                 <span>SERVIÇOS — UNHAS EM GEL</span>
                 <span className="text-[11px] font-semibold text-[#fc6998]">FIBRA &amp; GEL</span>
@@ -670,7 +674,7 @@ export default function MetroHero({
                 type="button"
                 glassEffectStyle="regular"
                 onClick={() => scrollToSection("cursos")}
-                className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
+                className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-full px-5 py-2.5 text-left text-xs font-semibold tracking-wider text-[#1c1417] uppercase"
               >
                 <span>CURSOS PROFISSIONAIS</span>
                 <span className="text-[11px] font-semibold text-[#b67d03]">CERTIFICADO</span>
@@ -680,7 +684,7 @@ export default function MetroHero({
                 type="button"
                 variant="pink"
                 onClick={() => scrollToSection("agendar")}
-                className="mt-1 flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-4 py-2.5 text-center text-xs font-semibold tracking-wider text-white uppercase"
+                className="mt-0.5 flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-5 py-2.5 text-center text-xs font-semibold tracking-wider text-white uppercase"
               >
                 AGENDAR HORÁRIO
               </GlassView>
@@ -693,9 +697,8 @@ export default function MetroHero({
         ref={wrapperRef}
         id="inicio"
         aria-label="Nayara Oliveira Estúdio — Apresentação"
-        className={`relative h-[100svh] w-full overflow-hidden bg-gradient-to-b from-[#fdf2f6] via-[#fbe8ef] to-white md:h-[320vh] md:overflow-visible ${
-          className ?? ""
-        }`}
+        className={`relative h-[100svh] w-full overflow-hidden bg-gradient-to-b from-[#fdf2f6] via-[#fbe8ef] to-white md:h-[320vh] md:overflow-visible ${className ?? ""
+          }`}
         style={{
           ...(mobileHeroHeight ? { height: `${mobileHeroHeight}px` } : {}),
           ...style,
@@ -745,11 +748,10 @@ export default function MetroHero({
                 ref={(el) => {
                   chapterRefs.current[idx] = el;
                 }}
-                className={`absolute inset-0 ${
-                  ch.isFinal
-                    ? "pointer-events-auto flex opacity-100 md:pointer-events-none md:opacity-0"
-                    : `hidden md:flex ${idx === 0 ? "md:opacity-100" : "md:opacity-0"}`
-                } ${ch.positionClass}`}
+                className={`absolute inset-0 ${ch.isFinal
+                  ? "pointer-events-auto flex opacity-100 md:pointer-events-none md:opacity-0"
+                  : `hidden md:flex ${idx === 0 ? "md:opacity-100" : "md:opacity-0"}`
+                  } ${ch.positionClass}`}
                 style={{ willChange: "transform, opacity, filter" }}
               >
                 <div
@@ -838,11 +840,10 @@ export default function MetroHero({
 
                   {ch.subtitle && (
                     <p
-                      className={`text-metallic-gold font-serif font-medium tracking-[0.18em] uppercase ${
-                        ch.isFinal
-                          ? "max-w-xs text-[11px] leading-relaxed sm:max-w-lg sm:text-sm md:mt-5 md:max-w-xl md:text-base"
-                          : "mt-3.5 text-sm leading-relaxed sm:text-base md:mt-4 md:text-lg"
-                      }`}
+                      className={`text-metallic-gold font-serif font-medium tracking-[0.18em] uppercase ${ch.isFinal
+                        ? "max-w-xs text-[11px] leading-relaxed sm:max-w-lg sm:text-sm md:mt-5 md:max-w-xl md:text-base"
+                        : "mt-3.5 text-sm leading-relaxed sm:text-base md:mt-4 md:text-lg"
+                        }`}
                       style={{
                         filter:
                           "drop-shadow(0 1px 10px rgba(255,255,255,0.95)) drop-shadow(0 1px 2px rgba(28,20,23,0.18))",
