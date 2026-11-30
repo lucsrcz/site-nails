@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GlassView } from "@/components/ui/expo-glass-effect";
 import {
@@ -139,6 +139,31 @@ export default function WebsiteSections() {
     );
   };
 
+  useEffect(() => {
+    if (openServiceIds.length === 0 && openCourseIds.length === 0) return;
+
+    const handleOutsideClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("[data-card-interactive='true']")) return;
+      setOpenServiceIds([]);
+      setOpenCourseIds([]);
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenServiceIds([]);
+        setOpenCourseIds([]);
+      }
+    };
+
+    document.addEventListener("click", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("click", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [openServiceIds.length, openCourseIds.length]);
+
   const navigateToServiceCard = (id: string) => {
     setOpenServiceIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
     const el = document.getElementById(`card-${id}`);
@@ -187,6 +212,7 @@ export default function WebsiteSections() {
                 as="button"
                 key={srv.id}
                 type="button"
+                data-card-interactive="true"
                 glassEffectStyle="regular"
                 onClick={() => navigateToServiceCard(srv.id)}
                 className={`flex min-h-[32px] shrink-0 cursor-pointer items-center justify-center rounded-full px-2 py-1 text-center whitespace-nowrap sm:min-h-[40px] sm:px-4 sm:py-1.5 ${
@@ -231,6 +257,7 @@ export default function WebsiteSections() {
               <Reveal key={srv.id} delay={idx * 75} className={equalClosedHeight}>
                 <article
                   id={`card-${srv.id}`}
+                  data-card-interactive="true"
                   className={`card-glass-border flex ${equalClosedHeight} flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
                     isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
                   }`}
@@ -373,6 +400,7 @@ export default function WebsiteSections() {
               return (
                 <Reveal key={course.id} delay={idx * 90} className={equalClosedHeight}>
                 <article
+                  data-card-interactive="true"
                   className={`card-glass-border flex ${equalClosedHeight} flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
                     isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
                   }`}
