@@ -609,7 +609,7 @@ export default function WebsiteSections() {
                 </select>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="site-date"
                   className="mb-1.5 block text-xs font-semibold tracking-wide text-ink uppercase"
@@ -621,7 +621,7 @@ export default function WebsiteSections() {
                   type="date"
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
-                  className="w-full rounded-[22px] border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
+                  className="box-border block w-full min-w-0 max-w-full appearance-none rounded-[22px] border border-black/15 bg-white px-4 py-3 text-base text-ink outline-none focus:border-[#fc6998] focus:ring-2 focus:ring-[#fc6998]/20"
                 />
               </div>
             </div>
