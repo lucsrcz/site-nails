@@ -622,7 +622,7 @@ export default function WebsiteSections() {
       </section>
 
       {/* Rodapé tradicional do site */}
-      <footer className="bg-white pt-6 pb-14 md:pb-10">
+      <footer className="bg-white pt-4 pb-5 md:pb-6">
         <div className="mx-auto flex max-w-5xl flex-row items-start justify-between gap-4 px-5 md:items-center">
           <div>
             <div className="inline-flex flex-col items-center">
@@ -677,11 +677,11 @@ export default function WebsiteSections() {
             </div>
 
             {/* Desktop: discreet Privacy Policy link directly below contacts */}
-            <div className="hidden justify-end pt-1 text-xs text-ink-muted/85 md:flex">
+            <div className="hidden justify-end pt-0.5 text-xs text-ink-muted/85 md:flex">
               <button
                 type="button"
                 onClick={() => setActivePolicyId(POLICY_SECTIONS[0]?.id ?? null)}
-                className="inline-flex min-h-[36px] shrink-0 cursor-pointer items-center whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
+                className="inline-flex min-h-[28px] shrink-0 cursor-pointer items-center whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
               >
                 Política de Privacidade
               </button>
@@ -690,12 +690,12 @@ export default function WebsiteSections() {
         </div>
 
         {/* Mobile: single Privacy Policy link below */}
-        <div className="mx-auto mt-5 max-w-5xl border-t border-black/5 px-5 pt-4 pb-2 md:hidden">
+        <div className="mx-auto mt-3 max-w-5xl border-t border-black/5 px-5 pt-2.5 md:hidden">
           <div className="flex items-center justify-center text-xs text-ink-muted/85">
             <button
               type="button"
               onClick={() => setActivePolicyId(POLICY_SECTIONS[0]?.id ?? null)}
-              className="inline-flex min-h-[40px] shrink-0 cursor-pointer items-center justify-center px-4 whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
+              className="inline-flex min-h-[32px] shrink-0 cursor-pointer items-center justify-center px-4 whitespace-nowrap underline-offset-4 transition hover:text-[#fc6998] hover:underline"
             >
               Política de Privacidade
             </button>
