@@ -548,114 +548,62 @@ export default function MetroHero({
       {/* Floating Liquid-Glass Header — slides out to the right past 50% of the hero */}
       <header
         ref={headerRef}
-        className={`expo-glass-effect expo-glass-regular !fixed top-3 right-3 left-3 z-50 mx-auto max-w-5xl rounded-[38px] transition-all duration-500 ease-in-out md:top-4 md:right-5 md:left-5 ${
-          hideHeader
-            ? "pointer-events-none translate-x-[120%] opacity-0"
-            : "translate-x-0 opacity-100"
-        }`}
+        className={`expo-glass-effect expo-glass-regular !fixed top-3 right-3 left-3 z-50 mx-auto max-w-5xl rounded-[38px] transition-all duration-500 ease-in-out md:top-4 md:right-5 md:left-5 ${hideHeader
+          ? "pointer-events-none translate-x-[120%] opacity-0"
+          : "translate-x-0 opacity-100"
+          }`}
       >
         <span className="expo-glass-specular" aria-hidden="true" />
         <div className="relative z-10 flex items-center justify-between px-4 py-2.5 sm:px-6 sm:py-3">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setLogoModalOpen(true);
+            }}
+            aria-label="Ampliar logo Nayara Oliveira Estúdio"
+            className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center leading-none transition hover:opacity-85"
+          >
+            <span className="font-script flex items-baseline gap-1.5 px-2 pt-1 pb-0.5 leading-[1.25] font-normal tracking-normal text-[#ce7385]">
+              <span className="text-[24px] sm:text-[30px]">Nayara</span>
+              <span className="text-[30px] sm:text-[37px]">Oliveira</span>
+            </span>
+            <span className="-mt-1 flex w-full items-center gap-2 px-1">
+              <span
+                className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
+                aria-hidden="true"
+              />
+              <span className="font-serif text-[9px] font-medium tracking-[0.42em] text-[#ce7385] uppercase sm:text-[10px]">
+                ESTÚDIO
+              </span>
+              <span
+                className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
+                aria-hidden="true"
+              />
+            </span>
+          </button>
+
+          {/* Desktop links & original social icons */}
+          <nav
+            aria-label="Menu principal"
+            className="hidden items-center gap-6 text-xs font-semibold tracking-[0.14em] uppercase md:flex"
+          >
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setLogoModalOpen(true);
-              }}
-              aria-label="Ampliar logo Nayara Oliveira Estúdio"
-              className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center leading-none transition hover:opacity-85"
+              onClick={() => scrollToSection("unhas-em-gel")}
+              className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#fc6998]"
             >
-              <span className="font-script flex items-baseline gap-1.5 px-2 pt-1 pb-0.5 leading-[1.25] font-normal tracking-normal text-[#ce7385]">
-                <span className="text-[24px] sm:text-[30px]">Nayara</span>
-                <span className="text-[30px] sm:text-[37px]">Oliveira</span>
-              </span>
-              <span className="-mt-1 flex w-full items-center gap-2 px-1">
-                <span
-                  className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
-                  aria-hidden="true"
-                />
-                <span className="font-serif text-[9px] font-medium tracking-[0.42em] text-[#ce7385] uppercase sm:text-[10px]">
-                  ESTÚDIO
-                </span>
-                <span
-                  className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
-                  aria-hidden="true"
-                />
-              </span>
+              UNHAS EM GEL
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("cursos")}
+              className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#efb810]"
+            >
+              CURSOS
             </button>
 
-            {/* Desktop links & original social icons */}
-            <nav
-              aria-label="Menu principal"
-              className="hidden items-center gap-6 text-xs font-semibold tracking-[0.14em] uppercase md:flex"
-            >
-              <button
-                type="button"
-                onClick={() => scrollToSection("unhas-em-gel")}
-                className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#fc6998]"
-              >
-                UNHAS EM GEL
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSection("cursos")}
-                className="cursor-pointer py-2 text-[#1c1417] uppercase transition hover:text-[#efb810]"
-              >
-                CURSOS
-              </button>
-
-              <div className="flex items-center gap-2 border-l border-black/10 pl-4">
-                <GlassView
-                  as="a"
-                  glassEffectStyle="clear"
-                  href="https://www.instagram.com/nayara_designernail"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram @nayara_designernail"
-                  title="@nayara_designernail"
-                  className="flex h-10 w-10 items-center justify-center rounded-full"
-                >
-                  <InstagramBrandIcon className="h-5 w-5" />
-                </GlassView>
-                <GlassView
-                  as="a"
-                  glassEffectStyle="clear"
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Falar no WhatsApp"
-                  title="Falar no WhatsApp"
-                  className="flex h-10 w-10 items-center justify-center rounded-full"
-                >
-                  <WhatsAppBrandIcon className="h-5 w-5" />
-                </GlassView>
-                <GlassView
-                  as="a"
-                  glassEffectStyle="clear"
-                  href={LOCATION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Ver localização do Estúdio Nayara Oliveira no Google Maps"
-                  title="Como chegar — Ver no Mapa"
-                  className="flex h-10 w-10 items-center justify-center rounded-full"
-                >
-                  <MapPin className="h-5 w-5 text-[#ce7385]" aria-hidden="true" />
-                </GlassView>
-              </div>
-
-              <GlassView
-                as="button"
-                type="button"
-                variant="pink"
-                onClick={() => scrollToSection("agendar")}
-                className="flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-5 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase"
-              >
-                AGENDAR
-              </GlassView>
-            </nav>
-
-            {/* Mobile Original Social Icons + Location + Menu Button */}
-            <div className="flex shrink-0 items-center gap-1.5 md:hidden">
+            <div className="flex items-center gap-2 border-l border-black/10 pl-4">
               <GlassView
                 as="a"
                 glassEffectStyle="clear"
@@ -663,9 +611,10 @@ export default function MetroHero({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram @nayara_designernail"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
+                title="@nayara_designernail"
+                className="flex h-10 w-10 items-center justify-center rounded-full"
               >
-                <InstagramBrandIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                <InstagramBrandIcon className="h-5 w-5" />
               </GlassView>
               <GlassView
                 as="a"
@@ -674,9 +623,10 @@ export default function MetroHero({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Falar no WhatsApp"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
+                title="Falar no WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full"
               >
-                <WhatsAppBrandIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                <WhatsAppBrandIcon className="h-5 w-5" />
               </GlassView>
               <GlassView
                 as="a"
@@ -685,22 +635,71 @@ export default function MetroHero({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ver localização do Estúdio Nayara Oliveira no Google Maps"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
+                title="Como chegar — Ver no Mapa"
+                className="flex h-10 w-10 items-center justify-center rounded-full"
               >
-                <MapPin className="h-4 w-4 text-[#ce7385] sm:h-5 sm:w-5" aria-hidden="true" />
-              </GlassView>
-              <GlassView
-                as="button"
-                type="button"
-                glassEffectStyle="regular"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
-                aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-                aria-expanded={mobileMenuOpen}
-                className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417] sm:h-10 sm:w-10"
-              >
-                {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                <MapPin className="h-5 w-5 text-[#ce7385]" aria-hidden="true" />
               </GlassView>
             </div>
+
+            <GlassView
+              as="button"
+              type="button"
+              variant="pink"
+              onClick={() => scrollToSection("agendar")}
+              className="flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-5 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase"
+            >
+              AGENDAR
+            </GlassView>
+          </nav>
+
+          {/* Mobile Original Social Icons + Location + Menu Button */}
+          <div className="flex shrink-0 items-center gap-1.5 md:hidden">
+            <GlassView
+              as="a"
+              glassEffectStyle="clear"
+              href="https://www.instagram.com/nayara_designernail"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @nayara_designernail"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
+            >
+              <InstagramBrandIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+            </GlassView>
+            <GlassView
+              as="a"
+              glassEffectStyle="clear"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Falar no WhatsApp"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
+            >
+              <WhatsAppBrandIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+            </GlassView>
+            <GlassView
+              as="a"
+              glassEffectStyle="clear"
+              href={LOCATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver localização do Estúdio Nayara Oliveira no Google Maps"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-10 sm:w-10"
+            >
+              <MapPin className="h-4 w-4 text-[#ce7385] sm:h-5 sm:w-5" aria-hidden="true" />
+            </GlassView>
+            <GlassView
+              as="button"
+              type="button"
+              glassEffectStyle="regular"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+              aria-expanded={mobileMenuOpen}
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#1c1417] sm:h-10 sm:w-10"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </GlassView>
+          </div>
         </div>
 
         {/* Mobile Dropdown Menu — seamless inside floating glass header */}
@@ -832,16 +831,16 @@ export default function MetroHero({
                   {ch.isFinal ? (
                     <div className="my-auto flex flex-col items-center md:my-0">
                       <h1
-                        className="font-script flex flex-wrap items-baseline justify-center gap-x-3 px-4 py-2 leading-[1.28] font-normal tracking-normal sm:gap-x-4"
+                        className="font-script flex flex-wrap items-baseline justify-center gap-x-3 px-6 py-4 leading-[1.35] font-normal tracking-normal sm:gap-x-4"
                         style={{
                           filter:
                             "drop-shadow(0 2px 16px rgba(255,255,255,0.95)) drop-shadow(0 1px 2px rgba(28,20,23,0.18))",
                         }}
                       >
-                        <span className="text-metallic-pink px-1 text-[3.75rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] xl:text-[9.5rem]">
+                        <span className="text-metallic-pink -mx-4 -my-2 px-5 py-3 text-[3.25rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] xl:text-[9.5rem]">
                           Nayara
                         </span>
-                        <span className="text-metallic-pink px-1 text-[5.35rem] sm:text-[6.25rem] md:text-[8rem] lg:text-[11.25rem] xl:text-[12.75rem]">
+                        <span className="text-metallic-pink -mx-4 -my-2 px-5 py-3 text-[4.35rem] sm:text-[6.25rem] md:text-[8rem] lg:text-[11.25rem] xl:text-[12.75rem]">
                           Oliveira
                         </span>
                       </h1>
@@ -850,7 +849,7 @@ export default function MetroHero({
                           className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#fc6998]"
                           aria-hidden="true"
                         />
-                        <span className="text-metallic-pink font-serif text-xs font-semibold tracking-[0.46em] uppercase sm:text-sm md:text-base">
+                        <span className="text-metallic-pink px-2 font-serif text-xs font-semibold tracking-[0.46em] uppercase sm:text-sm md:text-base">
                           ESTÚDIO
                         </span>
                         <span
@@ -882,11 +881,8 @@ export default function MetroHero({
                     </div>
                   ) : (
                     <h2
-                      className="text-metallic-pink font-serif text-[3.1rem] leading-[0.95] font-bold tracking-tight sm:text-6xl md:text-[5.5rem] lg:text-[7rem] xl:text-[8.25rem]"
-                      style={{
-                        filter:
-                          "drop-shadow(0 2px 14px rgba(255,255,255,0.88)) drop-shadow(0 1px 2px rgba(28,20,23,0.16))",
-                      }}
+                      className="font-serif text-[3.1rem] leading-[0.95] font-bold tracking-tight sm:text-6xl md:text-[5.5rem] lg:text-[7rem] xl:text-[8.25rem]"
+                      style={{ color: "#ce7385" }}
                     >
                       {ch.title}
                     </h2>
