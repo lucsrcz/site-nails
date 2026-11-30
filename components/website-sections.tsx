@@ -173,7 +173,11 @@ export default function WebsiteSections() {
   return (
     <div className="bg-gradient-to-b from-white via-[#fff8fa]/45 to-white text-ink">
       {/* Seção 1: Serviços de Unhas em Gel */}
-      <section id="unhas-em-gel" className="mx-auto max-w-5xl px-5 py-14 md:py-20">
+      <section
+        id="unhas-em-gel"
+        className="bg-gradient-to-b from-white via-[#fff7fa] to-[#fff1f6]/80 py-14 md:py-20"
+      >
+        <div className="mx-auto max-w-5xl px-5">
         <div className="mb-8 flex flex-nowrap items-center justify-center gap-1 text-[9.5px] font-semibold tracking-tight text-ink-muted sm:gap-2.5 sm:text-xs sm:tracking-wide">
           {GEL_SERVICES.map((srv) => {
             const isOpen = openServiceIds.includes(srv.id);
@@ -324,13 +328,14 @@ export default function WebsiteSections() {
               </article>
             );
           })}
+          </div>
         </div>
       </section>
 
       {/* Seção 2: Cursos Profissionais */}
       <section
         id="cursos"
-        className="bg-[#fff4f7]/45 py-16 md:py-20"
+        className="bg-gradient-to-b from-[#fff1f6]/80 via-[#fef9e7]/45 to-white py-16 md:py-20"
       >
         <div className="mx-auto max-w-5xl px-5">
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -475,7 +480,11 @@ export default function WebsiteSections() {
       </section>
 
       {/* Seção 3: Agendamento & Inscrição */}
-      <section id="agendar" className="mx-auto max-w-2xl px-5 py-16 md:py-20">
+      <section
+        id="agendar"
+        className="bg-gradient-to-b from-white via-[#fff7fa]/70 to-white py-16 md:py-20"
+      >
+        <div className="mx-auto max-w-2xl px-5">
         <div className="text-center">
           <p className="mb-2 text-xs font-semibold tracking-[0.22em] text-[#fc6998] uppercase">
             Reserva Online
@@ -619,10 +628,11 @@ export default function WebsiteSections() {
             </div>
           </form>
         )}
+        </div>
       </section>
 
       {/* Rodapé tradicional do site */}
-      <footer className="bg-white pt-4 pb-5 md:pb-6">
+      <footer className="bg-gradient-to-b from-white to-[#fff5f8]/70 pt-4 pb-5 md:pb-6">
         <div className="mx-auto flex max-w-5xl flex-row items-start justify-between gap-4 px-5 md:items-center">
           <div>
             <div className="inline-flex flex-col items-center">
