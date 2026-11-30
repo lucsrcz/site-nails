@@ -832,29 +832,29 @@ export default function MetroHero({
                   {ch.isFinal ? (
                     <div className="my-auto flex flex-col items-center md:my-0">
                       <h1
-                        className="font-script flex flex-wrap items-baseline justify-center gap-x-3 px-4 py-2 leading-[1.28] font-normal tracking-normal text-[#ce7385] sm:gap-x-4"
+                        className="font-script flex flex-wrap items-baseline justify-center gap-x-3 px-4 py-2 leading-[1.28] font-normal tracking-normal sm:gap-x-4"
                         style={{
                           filter:
                             "drop-shadow(0 2px 16px rgba(255,255,255,0.95)) drop-shadow(0 1px 2px rgba(28,20,23,0.18))",
                         }}
                       >
-                        <span className="px-1 text-[3.75rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] xl:text-[9.5rem]">
+                        <span className="text-metallic-gold px-1 text-[3.75rem] sm:text-7xl md:text-8xl lg:text-[8.5rem] xl:text-[9.5rem]">
                           Nayara
                         </span>
-                        <span className="px-1 text-[5.35rem] sm:text-[6.25rem] md:text-[8rem] lg:text-[11.25rem] xl:text-[12.75rem]">
+                        <span className="text-metallic-gold px-1 text-[5.35rem] sm:text-[6.25rem] md:text-[8rem] lg:text-[11.25rem] xl:text-[12.75rem]">
                           Oliveira
                         </span>
                       </h1>
                       <div className="-mt-3 flex w-64 items-center gap-3 sm:w-80 md:w-[26rem]">
                         <span
-                          className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#ce7385]"
+                          className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#efb810]"
                           aria-hidden="true"
                         />
-                        <span className="font-serif text-xs font-semibold tracking-[0.46em] text-[#ce7385] uppercase sm:text-sm md:text-base">
+                        <span className="text-metallic-gold font-serif text-xs font-semibold tracking-[0.46em] uppercase sm:text-sm md:text-base">
                           ESTÚDIO
                         </span>
                         <span
-                          className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#ce7385]"
+                          className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#efb810]"
                           aria-hidden="true"
                         />
                       </div>
@@ -882,8 +882,11 @@ export default function MetroHero({
                     </div>
                   ) : (
                     <h2
-                      className="font-serif text-[3.1rem] leading-[0.95] font-bold tracking-tight sm:text-6xl md:text-[5.5rem] lg:text-[7rem] xl:text-[8.25rem]"
-                      style={{ color: "#ce7385" }}
+                      className="text-metallic-gold font-serif text-[3.1rem] leading-[0.95] font-bold tracking-tight sm:text-6xl md:text-[5.5rem] lg:text-[7rem] xl:text-[8.25rem]"
+                      style={{
+                        filter:
+                          "drop-shadow(0 2px 14px rgba(255,255,255,0.88)) drop-shadow(0 1px 2px rgba(28,20,23,0.16))",
+                      }}
                     >
                       {ch.title}
                     </h2>
