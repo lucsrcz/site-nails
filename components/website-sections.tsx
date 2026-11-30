@@ -328,7 +328,6 @@ export default function WebsiteSections() {
       </section>
 
       {/* Seção 2: Cursos Profissionais */}
-      <div className="line-pink-gold h-[2px] w-full" aria-hidden="true" />
       <section
         id="cursos"
         className="bg-[#fff4f7]/45 py-16 md:py-20"
@@ -623,7 +622,6 @@ export default function WebsiteSections() {
       </section>
 
       {/* Rodapé tradicional do site */}
-      <div className="line-pink-gold h-[2px] w-full" aria-hidden="true" />
       <footer className="bg-white pt-6 pb-14 md:pb-10">
         <div className="mx-auto flex max-w-5xl flex-row items-start justify-between gap-4 px-5 md:items-center">
           <div>
