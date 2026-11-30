@@ -91,6 +91,20 @@
   color: transparent;
 }
 
+.text-metallic-pink {
+  background: linear-gradient(
+    135deg,
+    #b83b68 0%,
+    #fc6998 28%,
+    #ffd4e3 50%,
+    #f05789 74%,
+    #a8325c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .bg-metallic-gold {
   background: linear-gradient(
     135deg,
