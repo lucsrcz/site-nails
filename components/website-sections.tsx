@@ -271,20 +271,24 @@ export default function WebsiteSections() {
                 </div>
 
                 <div className="mt-5 border-t border-black/5 pt-3">
-                  <button
+                  <GlassView
+                    as="button"
                     type="button"
+                    glassEffectStyle="regular"
                     onClick={() => toggleService(srv.id)}
                     aria-expanded={isOpen}
-                    className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3 text-sm font-semibold text-[#fc6998] transition hover:text-[#e34f7e]"
+                    className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-full px-4 py-2 text-sm font-semibold ${
+                      isOpen ? "text-[#fc6998]" : "text-ink"
+                    }`}
                   >
                     <span>{isOpen ? "Ocultar valores" : "Ver valores e especificações"}</span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-200 ${
+                      className={`h-4 w-4 text-[#fc6998] transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                       aria-hidden="true"
                     />
-                  </button>
+                  </GlassView>
 
                   {isOpen && (
                     <div className="mt-4 space-y-3 border-t border-[#ce7385]/15 pt-4">
@@ -414,20 +418,24 @@ export default function WebsiteSections() {
                   </div>
 
                   <div className="mt-5 border-t border-black/5 pt-3">
-                    <button
+                    <GlassView
+                      as="button"
                       type="button"
+                      glassEffectStyle="regular"
                       onClick={() => toggleCourse(course.id)}
                       aria-expanded={isOpen}
-                      className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-3 text-sm font-semibold text-[#fc6998] transition hover:text-[#e34f7e]"
+                      className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-full px-4 py-2 text-sm font-semibold ${
+                        isOpen ? "text-[#fc6998]" : "text-ink"
+                      }`}
                     >
                       <span>{isOpen ? "Ocultar detalhes" : "Ver detalhes e valores"}</span>
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-200 ${
+                        className={`h-4 w-4 text-[#fc6998] transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                         aria-hidden="true"
                       />
-                    </button>
+                    </GlassView>
 
                     {isOpen && (
                       <div className="mt-4 space-y-3.5 border-t border-[#ce7385]/15 pt-4">
