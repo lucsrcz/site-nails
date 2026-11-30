@@ -226,11 +226,12 @@ export default function WebsiteSections() {
         >
           {GEL_SERVICES.map((srv, idx) => {
             const isOpen = openServiceIds.includes(srv.id);
+            const equalClosedHeight = openServiceIds.length === 0 ? "h-full" : "";
             return (
-              <Reveal key={srv.id} delay={idx * 75} className="h-full">
+              <Reveal key={srv.id} delay={idx * 75} className={equalClosedHeight}>
                 <article
                   id={`card-${srv.id}`}
-                  className={`card-glass-border flex h-full flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
+                  className={`card-glass-border flex ${equalClosedHeight} flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
                     isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
                   }`}
                 >
@@ -368,10 +369,11 @@ export default function WebsiteSections() {
           >
             {COURSES.map((course, idx) => {
               const isOpen = openCourseIds.includes(course.id);
+              const equalClosedHeight = openCourseIds.length === 0 ? "h-full" : "";
               return (
-                <Reveal key={course.id} delay={idx * 90} className="h-full">
+                <Reveal key={course.id} delay={idx * 90} className={equalClosedHeight}>
                 <article
-                  className={`card-glass-border flex h-full flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
+                  className={`card-glass-border flex ${equalClosedHeight} flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
                     isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
                   }`}
                 >
