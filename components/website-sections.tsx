@@ -15,6 +15,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 import { POLICY_SECTIONS } from "@/components/privacy-content";
 
 const GEL_SERVICES = [
@@ -223,16 +224,16 @@ export default function WebsiteSections() {
             openServiceIds.length === 0 ? "items-stretch" : "items-start"
           }`}
         >
-          {GEL_SERVICES.map((srv) => {
+          {GEL_SERVICES.map((srv, idx) => {
             const isOpen = openServiceIds.includes(srv.id);
             return (
-              <article
-                id={`card-${srv.id}`}
-                key={srv.id}
-                className={`card-glass-border flex flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
-                  isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
-                }`}
-              >
+              <Reveal key={srv.id} delay={idx * 75} className="h-full">
+                <article
+                  id={`card-${srv.id}`}
+                  className={`card-glass-border flex h-full flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
+                    isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
+                  }`}
+                >
                 <div>
                   <button
                     type="button"
@@ -326,6 +327,7 @@ export default function WebsiteSections() {
                   )}
                 </div>
               </article>
+              </Reveal>
             );
           })}
           </div>
@@ -338,6 +340,7 @@ export default function WebsiteSections() {
         className="bg-gradient-to-b from-[#fff1f6]/80 via-[#fef9e7]/45 to-white py-16 md:py-20"
       >
         <div className="mx-auto max-w-5xl px-5">
+          <Reveal>
           <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="mb-2 text-xs font-semibold tracking-[0.22em] text-[#efb810] uppercase">
@@ -352,18 +355,19 @@ export default function WebsiteSections() {
               técnica e elegância.
             </p>
           </div>
+          </Reveal>
 
           <div
             className={`grid gap-6 md:grid-cols-2 ${
               openCourseIds.length === 0 ? "items-stretch" : "items-start"
             }`}
           >
-            {COURSES.map((course) => {
+            {COURSES.map((course, idx) => {
               const isOpen = openCourseIds.includes(course.id);
               return (
+                <Reveal key={course.id} delay={idx * 90} className="h-full">
                 <article
-                  key={course.id}
-                  className={`card-glass-border flex flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
+                  className={`card-glass-border flex h-full flex-col justify-between overflow-hidden rounded-[38px] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#ce7385]/45 hover:shadow-md ${
                     isOpen ? "ring-2 ring-[#ce7385]/25 shadow-md" : ""
                   }`}
                 >
@@ -473,6 +477,7 @@ export default function WebsiteSections() {
                     )}
                   </div>
                 </article>
+                </Reveal>
               );
             })}
           </div>
@@ -485,6 +490,7 @@ export default function WebsiteSections() {
         className="bg-gradient-to-b from-white via-[#fff7fa]/70 to-white py-16 md:py-20"
       >
         <div className="mx-auto max-w-2xl px-5">
+        <Reveal>
         <div className="text-center">
           <p className="mb-2 text-xs font-semibold tracking-[0.22em] text-[#fc6998] uppercase">
             Reserva Online
@@ -628,6 +634,7 @@ export default function WebsiteSections() {
             </div>
           </form>
         )}
+        </Reveal>
         </div>
       </section>
 
