@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fontDisplay, fontMono, fontSans } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,7 +14,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={`${fontSans.variable} ${fontMono.variable} ${fontDisplay.variable}`}
+      suppressHydrationWarning
+    >
       <body className="bg-white text-ink antialiased">
         {/* Flags Chromium browsers (the only ones that render SVG filters in backdrop-filter) before first paint */}
         <script
